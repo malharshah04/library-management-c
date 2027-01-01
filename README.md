@@ -1,38 +1,47 @@
-# Library Book Management System
+# Library Management in C
 
-A library program in C that puts a whole data structures course to work in one place: 8 data structures, 6 sorting algorithms and 3 ways to search.
+A library where every piece of furniture is a data structure. The shelf sorts itself, the card drawers are a hash table, the genres are rooms joined by doors. All of it is run by one C file, which works both in your terminal and, compiled to WebAssembly, in your browser.
+
+8 data structures, 6 sorting algorithms and 3 ways to search.
+
+## Two ways to use it
+
+**In the browser**, you watch the C code work step by step:
+
+- **Shelf.** Pick one of six sorts and watch the books move, or race all six. Find a book one by one or by halving.
+- **Drawers.** Type a title and see which of the 53 drawers it leads to.
+- **Tree.** Climb down to a number, or visit every book in three orders.
+- **Desk.** A pile of books you just looked at, a queue of people, and a stack that works out sums.
+- **Genres.** Walk through the rooms, going deep or going wide.
+
+**In the terminal**, you run the library with short commands such as `find 105` and `sort heap title`. Your books are saved when you leave.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    M[Main menu] --> B[Add or delete a book]
-    M --> F[Search]
-    M --> S[Sort]
-    M --> W[Waitlist]
-    M --> G[Genre suggestions]
-    B --> L[(Linked list)]
-    B --> T[(Binary search tree)]
-    B --> H[(Hash table)]
-    F -->|by ID| T
-    F -->|by title| H
-    S --> A[6 sorting algorithms]
-    W --> Q[(Circular queue)]
-    G --> R[(Graph: DFS and BFS)]
+    L[library.c: all the data structures] -->|each step| M[main.c: terminal]
+    L -->|each step| W[web.c, built as library.wasm]
+    W --> P[app.js draws the step]
+    M --> F[(books.tsv)]
 ```
+
+The C code never draws anything. It reports each comparison, swap and visit, so what you see is what the code really did.
 
 ## Data structures
 
 | Structure | What it does here |
 | :-- | :-- |
-| Array | Stores the genres |
-| Singly linked list | The main list of books |
+| Array | The list of genres |
+| Singly linked list | The books on the shelf |
 | Doubly linked list | Browse forwards and backwards |
-| Stack | Recently viewed books, reversing text, postfix sums |
-| Queue | Member waitlist |
-| Binary search tree | Find a book by ID |
-| Hash table | Find a book by title |
-| Graph | Suggest related genres |
+| Stack | Books you just looked at, sums, turning text round |
+| Circular queue | Members waiting |
+| Binary search tree | Find a book by number |
+| Hash table with chaining | Find a book by title |
+| Graph | Genres that are next to each other |
+
+Adding or removing a book changes the lists, the tree and the hash table together.
 
 ## Algorithms
 
@@ -43,32 +52,73 @@ flowchart TD
 | Linear search | O(n) |
 | Binary search | O(log n) |
 | Hash search | O(1) |
+| Depth first and breadth first walks | O(V²) here |
 
 ## Libraries
 
-Only the C standard library, so there is nothing to install.
+Only the C standard library. The page uses no library either.
 
 ## Start the project
+
+### In the terminal
 
 You need a C compiler such as GCC. On Windows, install MinGW or use WSL.
 
 ```bash
 git clone https://github.com/malharshah04/library-management-c.git
 cd library-management-c
-gcc -Wall -o library library_management.c
+gcc -std=c11 -Wall -o library src/main.c src/library.c
 ./library
 ```
 
-On Windows, run `library.exe` in place of `./library`.
+On Windows, run `library.exe`. Type `help` to see the commands.
 
-Seven sample books load when it starts. Type a menu number and press Enter. There is no database: books are kept in memory and cleared when you exit.
+### In the browser
+
+The page is already built. From the project folder:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Then open http://localhost:8000. Opening `index.html` by double click doesn't work, because browsers block WebAssembly there.
+
+To put it online, open the repository's **Settings**, then **Pages**, choose the branch `main` and the folder `/docs`, and save.
+
+### What to put where
+
+| To do this | Change this |
+| :-- | :-- |
+| Change the first books | `load_samples` in `src/library.c` |
+| Join two genres with a door | `doors` in `src/library.c`, and the room's place in `PLAN` in `docs/app.js` |
+| Change colours | `PAINT` in `docs/app.js` and the `:root` line in `docs/style.css` |
+| Use your changed C code on the page | Run `./build-web.sh` (needs clang and lld) |
+
+There are no keys and there is no database. The terminal program keeps your books in `books.tsv`, in the folder you run it from.
+
+## Tests
+
+```bash
+gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined -Isrc -o test tests/test.c src/library.c
+./test
+```
+
+They check that all six sorts agree on 300 mixed shelves, that every structure holds the same books after each change, and that no memory is used wrongly.
 
 ## Project structure
 
 ```
-library_management.c            The whole program
-DSA_Mini_Project_Report.docx    Project report
+src/library.c      The data structures and algorithms
+src/main.c         The terminal program
+src/web/           What joins the C code to the page
+docs/              The page
+tests/test.c       Tests
+DSA_Mini_Project_Report.docx   Report on the first version
 ```
+
+## Credits
+
+The books are real, the prices are made up. Fonts: Caprasimo and Hanken Grotesk, under the SIL Open Font License.
 
 ---
 

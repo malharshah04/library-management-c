@@ -1,8 +1,10 @@
-# Compiled program
-library
+# Compiled programs and your own books
+/library
+/test
 *.exe
 *.o
 *.out
+books.tsv
 
 ~$*
 .DS_Store
