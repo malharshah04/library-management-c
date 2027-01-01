@@ -53,8 +53,8 @@ Only the C standard library, so there is nothing to install.
 You need a C compiler such as GCC. On Windows, install MinGW or use WSL.
 
 ```bash
-git clone https://github.com/malharshah04/semester-4-miniproject-dsa.git
-cd semester-4-miniproject-dsa
+git clone https://github.com/malharshah04/library-management-c.git
+cd library-management-c
 gcc -Wall -o library library_management.c
 ./library
 ```
