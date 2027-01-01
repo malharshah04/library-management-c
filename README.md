@@ -118,6 +118,8 @@ DSA_Mini_Project_Report.docx   Report on the first version
 
 ## Credits
 
+**Designed and built by [Malhar Shah](https://github.com/malharshah04).**
+
 The books are real, the prices are made up. Fonts: Caprasimo and Hanken Grotesk, under the SIL Open Font License.
 
 ---
