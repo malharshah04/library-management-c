@@ -1,0 +1,9 @@
+# Compiled program
+library
+*.exe
+*.o
+*.out
+
+~$*
+.DS_Store
+Thumbs.db
