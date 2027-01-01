@@ -58,6 +58,11 @@ Adding or removing a book changes the lists, the tree and the hash table togethe
 
 Only the C standard library. The page uses no library either.
 
+## Before you run it
+
+- **The browser version needs no setup.** The compiled C code is already in `docs/`.
+- **Want it live for free?** On GitHub open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/docs`, and save.
+
 ## Start the project
 
 ### In the terminal
